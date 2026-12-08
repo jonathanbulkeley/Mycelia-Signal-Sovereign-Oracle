@@ -141,6 +141,7 @@ def init_db():
     conn.execute("CREATE INDEX IF NOT EXISTS idx_pair_ts ON attestations(pair, timestamp)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_rail ON attestations(rail)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_event ON attestations(event_id)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_status_pair_rail_ts ON attestations(status, pair, rail, timestamp)")
     conn.execute('''
         CREATE TABLE IF NOT EXISTS dlc_events (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
